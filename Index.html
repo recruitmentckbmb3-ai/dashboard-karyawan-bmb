@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Karyawan · Corporate ABM</title>
+    
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== CSS VARIABLES & THEME ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+        }
+
+        :root {
+            /* Light Mode - Corporate ABM */
+            --primary: #00A86B;
+            --primary-light: #12B886;
+            --secondary: #0096C7;
+            --accent: #0077B6;
+            --success: #12B886;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --bg: #F6FAFB;
+            --card: #FFFFFF;
+            --card-hover: #F1F5F9;
+            --text: #0F172A;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --gradient-primary: linear-gradient(135deg, #00A86B, #0077B6);
+            --gradient-secondary: linear-gradient(135deg, #12B886, #0096C7);
+            --gradient-accent: linear-gradient(135deg, #0077B6, #023E8A);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --primary: #00C897;
+            --primary-light: #34D399;
+            --secondary: #38BDF8;
+            --accent: #60A5FA;
+            --bg: #020617;
+            --card: #0F172A;
+            --card-hover: #1E293B;
+            --text: #F1F5F9;
+            --text-muted: #94A3B8;
+            --border: #334155;
+            --gradient-primary: linear-gradient(135deg, #00C897, #0077B6);
+            --gradient-secondary: linear-gradient(135deg, #12B886, #0096C7);
+            --gradient-accent: linear-gradient(135deg, #38BDF8, #2563EB);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .bg-animation {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0,168,107,0.15), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(0,119,182,0.15), transparent 40%),
+                radial-gradient(circle at 50% 90%, rgba(18,184,134,0.10), transparent 40%),
+                var(--bg);
+        }
+
+        .container {
+            max-width: 1920px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* HEADER dengan glass effect */
+        header {
+            background: var(--gradient-primary);
+            border-radius: 1.5rem;
+            padding: 2rem 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -5%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.6; }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-title h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.2rem;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        .header-title p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 2rem;
+            background: rgba(0,0,0,0.2);
+            padding: 1.2rem 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .header-stat {
+            text-align: center;
+            position: relative;
+            padding: 0 0.8rem;
+        }
+
+        .header-stat:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: -1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 30px;
+            width: 1px;
+            background: rgba(255,255,255,0.2);
+        }
+
+        .header-stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: white;
+        }
+
+        .header-stat-label {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Tombol Toggle Theme */
+        .theme-toggle {
+            margin-left: 1rem;
+        }
+
+        .btn-theme {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+            transition: all 0.2s;
+        }
+
+        .btn-theme:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        /* Control Bar dengan Refresh Button */
+        .control-bar {
+            background: var(--card);
+            border-radius: 1.5rem;
+            padding: 1.2rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .control-left {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .control-left h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text);
+        }
+
+        .year-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .year-selector select {
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .year-selector select:focus {
+            border-color: var(--primary);
+        }
+
+        .year-badge {
+            background: var(--gradient-primary);
+            padding: 0.4rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+            color: white;
+        }
+
+        .refresh-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-refresh {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.5rem;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 2rem;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-refresh:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-refresh.spinning i {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .last-update {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .month-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .month-tab {
+            padding: 0.6rem 1.4rem;
+            border-radius: 2rem;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .month-tab:hover { border-color: var(--primary); color: var(--text); }
+        .month-tab.active { background: var(--gradient-primary); border-color: transparent; color: white; box-shadow: var(--shadow-sm); }
+
+        /* SUMMARY CARDS */
+        .summary-dashboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .summary-card {
+            background: var(--card);
+            border-radius: 1.5rem;
+            padding: 1.8rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+        }
+        .summary-card:hover { transform: translateY(-4px); border-color: var(--card-hover); box-shadow: var(--shadow-md); }
+        .summary-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 4px;
+        }
+        .summary-card.exit::after { background: var(--danger); }
+        .summary-card.mutation::after { background: var(--secondary); }
+        .summary-card.active::after { background: var(--accent); }
+        .summary-card.turnover::after { background: linear-gradient(90deg, #8b5cf6, #ec4899); }
+
+        .summary-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.2rem; }
+        .summary-icon {
+            width: 3rem; height: 3rem;
+            border-radius: 1rem;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+        }
+        .exit .summary-icon { background: rgba(239,68,68,0.15); color: var(--danger); }
+        .mutation .summary-icon { background: rgba(0,150,199,0.15); color: var(--secondary); }
+        .active .summary-icon { background: rgba(0,119,182,0.15); color: var(--accent); }
+        .turnover .summary-icon { background: rgba(139,92,246,0.15); color: #a78bfa; }
+
+        .summary-trend {
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .trend-up { background: rgba(239,68,68,0.2); color: #f87171; }
+        .trend-down { background: rgba(16,185,129,0.15); color: #34d399; }
+        .trend-neutral { background: rgba(148,163,184,0.15); color: var(--text-muted); }
+
+        .summary-value {
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.02em;
+        }
+        .exit .summary-value { color: var(--danger); }
+        .mutation .summary-value { color: var(--secondary); }
+        .active .summary-value { color: var(--accent); }
+        .turnover .summary-value { background: linear-gradient(135deg, #c084fc, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        .summary-label { color: var(--text-muted); font-size: 0.9rem; font-weight: 500; margin-bottom: 1rem; }
+
+        .summary-sub {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+        .sub-item { text-align: center; }
+        .sub-value { font-size: 1.3rem; font-weight: 600; color: var(--text); }
+        .sub-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; }
+
+        /* MONTHLY BREAKDOWN */
+        .monthly-breakdown {
+            background: var(--card);
+            border-radius: 1.5rem;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .chart-title { font-size: 1.2rem; font-weight: 600; display: flex; align-items: center; gap: 0.8rem; color: var(--text); }
+        .chart-title i { color: var(--primary); }
+
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1rem;
+        }
+        .breakdown-month {
+            background: var(--bg);
+            border-radius: 1rem;
+            padding: 1.2rem 0.8rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .breakdown-month:hover { border-color: var(--primary); transform: translateY(-2px); background: rgba(0,168,107,0.05); }
+        .breakdown-month.active { background: var(--gradient-primary); border-color: transparent; }
+        .breakdown-month-name { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase; font-weight: 600; cursor: pointer; }
+        .breakdown-month.active .breakdown-month-name { color: rgba(255,255,255,0.9); }
+        .breakdown-month-value { font-size: 1.8rem; font-weight: 700; color: var(--text); cursor: pointer; }
+        .breakdown-month.active .breakdown-month-value { color: white; }
+        .breakdown-month-detail { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.3rem; }
+        .breakdown-month.active .breakdown-month-detail { color: rgba(255,255,255,0.7); }
+
+        .clickable-exit, .clickable-mutation {
+            cursor: pointer;
+            text-decoration: underline dotted;
+            text-underline-offset: 3px;
+        }
+        .clickable-exit:hover { color: var(--danger); }
+        .clickable-mutation:hover { color: var(--secondary); }
+
+        /* CHARTS GRID */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .chart-card {
+            background: var(--card);
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+        .chart-container { position: relative; height: 350px; margin-top: 1rem; }
+        .chart-container.small { height: 300px; }
+
+        .btn-action {
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-action:hover { border-color: var(--primary); color: var(--text); background: rgba(0,168,107,0.05); }
+
+        /* YEARLY SECTION */
+        .yearly-section {
+            background: var(--card);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+        .yearly-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.8rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .yearly-title { font-size: 1.4rem; font-weight: 600; display: flex; align-items: center; gap: 0.8rem; color: var(--text); }
+        .yearly-title i { color: var(--secondary); }
+
+        .yearly-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .yearly-card {
+            background: var(--bg);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+        .yearly-card h4 { color: var(--text-muted); font-size: 0.9rem; font-weight: 500; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .yearly-metric { display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 0.8rem; }
+        .yearly-value { font-size: 2rem; font-weight: 700; }
+        .yearly-change { font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.7rem; border-radius: 2rem; }
+
+        .rate-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .rate-card {
+            background: var(--bg);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .rate-card h4 {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        .rate-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .rate-unit {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-left: 0.3rem;
+        }
+
+        .dept-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .dept-card {
+            background: var(--bg);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+        .dept-card h4 {
+            color: var(--text);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .dept-list {
+            list-style: none;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .dept-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+        .dept-list li span:first-child { color: var(--text-muted); }
+        .dept-list li span:last-child { font-weight: 600; color: var(--primary-light); }
+
+        /* DETAIL TABLES */
+        .tables-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .detail-card {
+            background: var(--card);
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+        .detail-card.exit-card { border-top: 4px solid var(--danger); }
+        .detail-card.mutation-card { border-top: 4px solid var(--secondary); }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .detail-title { font-size: 1.2rem; font-weight: 600; display: flex; align-items: center; gap: 0.8rem; }
+        .exit-title { color: var(--danger); }
+        .mutation-title { color: var(--secondary); }
+        .detail-badge {
+            padding: 0.4rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .badge-exit { background: rgba(239,68,68,0.15); color: var(--danger); }
+        .badge-mutation { background: rgba(0,150,199,0.15); color: var(--secondary); }
+
+        /* TABLE & SCROLLBAR */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            max-height: 450px;
+            overflow-y: auto;
+        }
+        .table-wrapper::-webkit-scrollbar,
+        .modal-content::-webkit-scrollbar,
+        .dept-list::-webkit-scrollbar,
+        .breakdown-grid::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .table-wrapper::-webkit-scrollbar-track,
+        .modal-content::-webkit-scrollbar-track,
+        .dept-list::-webkit-scrollbar-track,
+        .breakdown-grid::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        .table-wrapper::-webkit-scrollbar-thumb,
+        .modal-content::-webkit-scrollbar-thumb,
+        .dept-list::-webkit-scrollbar-thumb,
+        .breakdown-grid::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        .table-wrapper::-webkit-scrollbar-thumb:hover,
+        .modal-content::-webkit-scrollbar-thumb:hover,
+        .dept-list::-webkit-scrollbar-thumb:hover,
+        .breakdown-grid::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        thead { background: var(--bg); position: sticky; top: 0; z-index: 5; }
+        th {
+            padding: 1rem;
+            text-align: left;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--border);
+        }
+        td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+        tbody tr:hover { background: rgba(0,168,107,0.02); }
+        .cell-sn { font-family: monospace; font-weight: 600; color: var(--primary-light); }
+        .cell-name { font-weight: 500; }
+        .cell-dept {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .dept-mining { background: rgba(0,119,182,0.15); color: var(--accent); }
+        .dept-asset { background: rgba(18,184,134,0.15); color: var(--primary-light); }
+        .dept-hc { background: rgba(0,150,199,0.15); color: var(--secondary); }
+        .dept-other { background: rgba(148,163,184,0.15); color: var(--text-muted); }
+
+        .cell-category {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .category-resign { background: rgba(239,68,68,0.15); color: var(--danger); }
+        .category-phk { background: rgba(220,38,38,0.2); color: #dc2626; }
+        .category-pensiun { background: rgba(18,184,134,0.15); color: var(--primary-light); }
+        .category-eoc { background: rgba(144,224,239,0.2); color: #0c4a6e; }
+        .category-mutation { background: rgba(0,150,199,0.15); color: var(--secondary); }
+
+        .cell-date { font-family: monospace; color: var(--text-muted); font-size: 0.8rem; }
+
+        /* PAGINATION */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        .page-btn {
+            min-width: 2.5rem; height: 2.5rem;
+            border-radius: 0.8rem;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .page-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--text); background: rgba(0,168,107,0.05); }
+        .page-btn.active { background: var(--gradient-primary); border-color: transparent; color: white; }
+        .page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            z-index: 10001;
+        }
+        .modal.active { display: flex; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-content {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 2rem;
+            width: 90%;
+            max-width: 1000px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 1.5rem; right: 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .modal-close:hover { color: var(--primary); }
+        .modal-title { font-size: 1.6rem; font-weight: 600; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; color: var(--text); }
+
+        .filter-section {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .filter-section input, .filter-section select {
+            padding: 0.7rem 1.2rem;
+            border-radius: 2rem;
+            border: 2px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 0.9rem;
+            flex: 1;
+            min-width: 200px;
+        }
+        .filter-section input:focus, .filter-section select:focus { outline: none; border-color: var(--primary); }
+
+        .detail-panel {
+            margin-top: 1.5rem;
+            background: var(--bg);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            display: none;
+        }
+        .detail-panel.active { display: block; }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap: 1rem;
+        }
+        .detail-item {
+            padding: 0.8rem;
+            background: var(--card);
+            border-radius: 0.8rem;
+        }
+        .detail-label { color: var(--text-muted); font-size: 0.7rem; margin-bottom: 0.2rem; }
+        .detail-value { font-size: 1rem; font-weight: 600; color: var(--text); }
+
+        /* LOADING OVERLAY */
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2,6,23,0.98);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 9999;
+            backdrop-filter: blur(10px);
+        }
+        .loading-overlay.active { display: flex; }
+        .spinner-container {
+            position: relative;
+            width: 70px; height: 70px;
+            margin-bottom: 2rem;
+        }
+        .spinner {
+            width: 100%; height: 100%;
+            border: 4px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        .spinner-inner {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70%; height: 70%;
+            border: 4px solid var(--border);
+            border-bottom-color: var(--secondary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite reverse;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-text { color: var(--text-muted); font-size: 1rem; animation: pulse 1.5s infinite; }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            top: 2rem; right: 2rem;
+            padding: 1rem 2rem;
+            border-radius: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transform: translateX(500px);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 9999;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: var(--shadow-lg);
+            font-weight: 500;
+        }
+        .toast.show { transform: translateX(0); }
+        .toast.success { background: rgba(16,185,129,0.95); color: white; }
+        .toast.error { background: rgba(239,68,68,0.95); color: white; }
+        .toast.warning { background: rgba(245,158,11,0.95); color: white; }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+        }
+        .empty-state i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.4; }
+        .empty-state h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text); }
+
+        /* CONNECTION STATUS */
+        .connection-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .connection-status.online {
+            background: rgba(16,185,129,0.15);
+            color: var(--success);
+        }
+        .connection-status.offline {
+            background: rgba(239,68,68,0.15);
+            color: var(--danger);
+        }
+        .connection-status i {
+            font-size: 0.6rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1400px) {
+            .summary-dashboard { grid-template-columns: repeat(2, 1fr); }
+            .breakdown-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 1200px) {
+            .charts-grid { grid-template-columns: 1fr; }
+            .tables-section { grid-template-columns: 1fr; }
+            .yearly-grid { grid-template-columns: 1fr; }
+            .rate-cards { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; align-items: flex-start; }
+            .header-stats { width: 100%; justify-content: space-around; }
+            .summary-dashboard { grid-template-columns: 1fr; }
+            .control-bar { flex-direction: column; align-items: stretch; }
+            .month-tabs { overflow-x: auto; padding-bottom: 0.5rem; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <div class="bg-animation"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner-container">
+            <div class="spinner"></div>
+            <div class="spinner-inner"></div>
+        </div>
+        <div class="loading-text">Memuat data dari Google Sheets...</div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Data berhasil dimuat!</span>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="header-title">
+                        <h1>Dashboard Karyawan</h1>
+                        <p>Corporate ABM · Workforce Intelligence</p>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="header-stat">
+                        <div class="header-stat-value" id="headerTotalExit">0</div>
+                        <div class="header-stat-label">Total Keluar</div>
+                    </div>
+                    <div class="header-stat">
+                        <div class="header-stat-value" id="headerTotalMutation">0</div>
+                        <div class="header-stat-label">Total Mutasi</div>
+                    </div>
+                    <div class="header-stat">
+                        <div class="header-stat-value" id="headerTotalActive">0</div>
+                        <div class="header-stat-label">Karyawan Aktif</div>
+                    </div>
+                </div>
+                <!-- Tombol Toggle Theme -->
+                <div class="theme-toggle">
+                    <button id="themeToggle" class="btn-theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Control Bar dengan Refresh Button -->
+        <div class="control-bar">
+            <div class="control-left">
+                <h3><i class="fas fa-calendar-alt"></i> Periode Analisis</h3>
+                <div class="year-selector">
+                    <select id="yearSelect" onchange="changeYear()"></select>
+                </div>
+                <div class="connection-status online" id="connectionStatus">
+                    <i class="fas fa-circle"></i>
+                    <span>Terhubung ke Google Sheets</span>
+                </div>
+            </div>
+            <div class="refresh-section">
+                <span class="last-update" id="lastUpdate">Terakhir update: -</span>
+                <button class="btn-refresh" id="refreshBtn" onclick="refreshData()">
+                    <i class="fas fa-sync-alt"></i> Refresh Data
+                </button>
+            </div>
+            <div class="month-tabs" id="monthTabs">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+
+        <!-- Summary Dashboard -->
+        <div class="summary-dashboard">
+            <div class="summary-card exit">
+                <div class="summary-header">
+                    <div class="summary-icon"><i class="fas fa-user-minus"></i></div>
+                    <div class="summary-trend trend-up" id="exitTrend">
+                        <i class="fas fa-arrow-up"></i> 0%
+                    </div>
+                </div>
+                <div class="summary-value" id="monthlyExit">0</div>
+                <div class="summary-label">Karyawan Keluar Bulan Ini</div>
+                <div class="summary-sub">
+                    <div class="sub-item">
+                        <div class="sub-value" id="exitResign">0</div>
+                        <div class="sub-label">Resign</div>
+                    </div>
+                    <div class="sub-item">
+                        <div class="sub-value" id="exitPHK">0</div>
+                        <div class="sub-label">PHK</div>
+                    </div>
+                    <div class="sub-item">
+                        <div class="sub-value" id="exitPensiun">0</div>
+                        <div class="sub-label">Pensiun</div>
+                    </div>
+                    <div class="sub-item">
+                        <div class="sub-value" id="exitEOC">0</div>
+                        <div class="sub-label">End Contract</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-card mutation">
+                <div class="summary-header">
+                    <div class="summary-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <div class="summary-trend trend-up" id="mutationTrend">
+                        <i class="fas fa-arrow-up"></i> 0%
+                    </div>
+                </div>
+                <div class="summary-value" id="monthlyMutation">0</div>
+                <div class="summary-label">Mutasi Bulan Ini</div>
+                <div class="summary-sub">
+                    <div class="sub-item">
+                        <div class="sub-value" id="mutasiKeluar">0</div>
+                        <div class="sub-label">Keluar Site</div>
+                    </div>
+                    <div class="sub-item">
+                        <div class="sub-value" id="mutasiMasuk">0</div>
+                        <div class="sub-label">Masuk Site</div>
+                    </div>
+                    <div class="sub-item">
+                        <div class="sub-value" id="mutasiInternal">0</div>
+                        <div class="sub-label">Internal</div>
+                    </div>
+                    <div class="sub-item">
+                        <div class="sub-value" id="mutasiPromosi">0</div>
+                        <div class="sub-label">Promosi</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-card active" onclick="openActiveModal()" style="cursor: pointer;">
+                <div class="summary-header">
+                    <div class="summary-icon"><i class="fas fa-users"></i></div>
+                    <div class="summary-trend trend-neutral">
+                        <i class="fas fa-minus"></i> Ref
+                    </div>
+                </div>
+                <div class="summary-value" id="monthlyActive">0</div>
+                <div class="summary-label">Total Karyawan Aktif (klik untuk detail)</div>
+                <div class="summary-sub">
+                    <div class="sub-item">
+                        <div class="sub-value" id="activeMining">0</div>
+                        <div class="sub-label">Mining Ops</div>
+                    </div>
+                    <div class="sub-item">
+                        <div class="sub-value" id="activeAsset">0</div>
+                        <div class="sub-label">Asset Mgmt</div>
+                    </div>
+                    <div class="sub-item">
+                        <div class="sub-value" id="activeHC">0</div>
+                        <div class="sub-label">HC & Services</div>
+                    </div>
+                    <div class="sub-item">
+                        <div class="sub-value" id="activeOther">0</div>
+                        <div class="sub-label">Lainnya</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-card turnover">
+                <div class="summary-header">
+                    <div class="summary-icon"><i class="fas fa-percentage"></i></div>
+                    <div class="summary-trend trend-down" id="turnoverTrend">
+                        <i class="fas fa-arrow-down"></i> Stabil
+                    </div>
+                </div>
+                <div class="summary-value" id="turnoverRate">0%</div>
+                <div class="summary-label">Turnover Rate Tahunan</div>
+                <div class="summary-sub">
+                    <div class="sub-item">
+                        <div class="sub-value" id="avgMonthlyExit">0</div>
+                        <div class="sub-label">Avg Keluar/Bln</div>
+                    </div>
+                    <div class="sub-item">
+                        <div class="sub-value" id="yoyChange">0%</div>
+                        <div class="sub-label">YoY Change</div>
+                    </div>
+                    <div class="sub-item">
+                        <div class="sub-value" id="projectedExit">0</div>
+                        <div class="sub-label">Proyeksi Tahun</div>
+                    </div>
+                    <div class="sub-item">
+                        <div class="sub-value" id="retentionRate">0%</div>
+                        <div class="sub-label">Retention Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Breakdown -->
+        <div class="monthly-breakdown">
+            <div class="chart-header">
+                <div class="chart-title">
+                    <i class="fas fa-th"></i> Breakdown Bulanan <span id="breakdownYearLabel"></span>
+                </div>
+                <div class="chart-actions">
+                    <button class="btn-action" onclick="exportMonthlyData()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+            </div>
+            <div class="breakdown-grid" id="monthlyBreakdown">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-bar"></i> Trend Karyawan Keluar & Mutasi
+                    </div>
+                    <div class="chart-actions">
+                        <button class="btn-action" onclick="downloadChart('mainChart')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="mainChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-pie"></i> Komposisi Workforce
+                    </div>
+                </div>
+                <div class="chart-container small">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Yearly Summary with Rates -->
+        <div class="yearly-section">
+            <div class="yearly-header">
+                <div class="yearly-title">
+                    <i class="fas fa-chart-line"></i> Laporan Tahunan <span id="yearlyYearLabel"></span>
+                </div>
+                <span style="color: var(--text-muted); font-size: 0.9rem;">
+                    <i class="fas fa-database"></i> Sumber: Google Sheets
+                </span>
+            </div>
+            <div class="yearly-grid">
+                <div class="yearly-card">
+                    <h4><i class="fas fa-door-open"></i> Total Karyawan Keluar</h4>
+                    <div class="yearly-metric">
+                        <span class="yearly-value" id="totalExitYear" style="color: var(--danger);">0</span>
+                        <span class="yearly-change trend-up" id="exitChange">+0%</span>
+                    </div>
+                    <div class="yearly-detail">
+                        Rata-rata <strong id="avgExitMonthly">0</strong> karyawan keluar per bulan. 
+                        Puncak tertinggi pada <strong id="peakExitMonth">-</strong>.
+                    </div>
+                </div>
+
+                <div class="yearly-card">
+                    <h4><i class="fas fa-random"></i> Total Mutasi</h4>
+                    <div class="yearly-metric">
+                        <span class="yearly-value" id="totalMutationYear" style="color: var(--secondary);">0</span>
+                        <span class="yearly-change trend-neutral" id="mutationChange">0%</span>
+                    </div>
+                    <div class="yearly-detail">
+                        <strong id="mutasiInTotal">0</strong> masuk, 
+                        <strong id="mutasiOutTotal">0</strong> keluar site. 
+                        Net movement: <strong id="netMovement">0</strong>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grafik Jumlah Keluar & Mutasi Bulanan -->
+            <div style="margin-top: 30px;">
+                <div class="chart-header">
+                    <div class="chart-title">
+                        <i class="fas fa-chart-line" style="color: var(--primary);"></i> Tren Jumlah Keluar & Mutasi per Bulan
+                    </div>
+                </div>
+                <div style="height: 300px;">
+                    <canvas id="yearlyTrendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Category Breakdown Charts (Bulanan) -->
+            <div style="margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-user-times" style="color: var(--danger);"></i> Keluar per Kategori (Bulanan)
+                        </div>
+                    </div>
+                    <div style="height: 250px;">
+                        <canvas id="exitCategoryChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-exchange-alt" style="color: var(--secondary);"></i> Mutasi per Jenis (Bulanan)
+                        </div>
+                    </div>
+                    <div style="height: 250px;">
+                        <canvas id="mutationCategoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Annual Category Distribution (Tahunan) -->
+            <div style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-chart-pie"></i> Distribusi Keluar (Tahunan)
+                        </div>
+                    </div>
+                    <div style="height: 200px;">
+                        <canvas id="exitAnnualPieChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-chart-pie"></i> Distribusi Mutasi (Tahunan) berdasarkan Group Bonus
+                        </div>
+                    </div>
+                    <div style="height: 200px;">
+                        <canvas id="mutationAnnualPieChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rate Cards -->
+            <div class="rate-cards">
+                <div class="rate-card">
+                    <h4><i class="fas fa-percent" style="color: var(--danger);"></i> Turnover Rate Bulanan</h4>
+                    <div class="rate-value" id="monthlyTurnoverRate">0<span class="rate-unit">%</span></div>
+                </div>
+                <div class="rate-card">
+                    <h4><i class="fas fa-exchange-alt" style="color: var(--secondary);"></i> Mutasi Rate Bulanan</h4>
+                    <div class="rate-value" id="monthlyMutationRate">0<span class="rate-unit">%</span></div>
+                </div>
+                <div class="rate-card">
+                    <h4><i class="fas fa-calendar-alt" style="color: var(--accent);"></i> Mutasi Rate Tahunan</h4>
+                    <div class="rate-value" id="yearlyMutationRate">0<span class="rate-unit">%</span></div>
+                </div>
+            </div>
+
+            <!-- Detail Departemen untuk Keluar dan Mutasi -->
+            <div class="dept-detail-grid">
+                <div class="dept-card">
+                    <h4><i class="fas fa-user-times" style="color: var(--danger);"></i> Keluar per Departemen</h4>
+                    <ul class="dept-list" id="exitDeptList">
+                        <li class="empty-state" style="padding: 20px;">Belum ada data</li>
+                    </ul>
+                </div>
+                <div class="dept-card">
+                    <h4><i class="fas fa-exchange-alt" style="color: var(--secondary);"></i> Mutasi per Departemen</h4>
+                    <ul class="dept-list" id="mutationDeptList">
+                        <li class="empty-state" style="padding: 20px;">Belum ada data</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detail Tables -->
+        <div class="tables-section">
+            <div class="detail-card exit-card">
+                <div class="detail-header">
+                    <div class="detail-title exit-title">
+                        <i class="fas fa-user-times"></i> Detail Karyawan Keluar
+                    </div>
+                    <span class="detail-badge badge-exit" id="exitCountBadge">0 orang</span>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SN</th>
+                                <th>Nama</th>
+                                <th>Departemen</th>
+                                <th>Posisi</th>
+                                <th>Kategori</th>
+                                <th>Tanggal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="exitTable">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    <i class="fas fa-inbox"></i>
+                                    <h3>Memuat data...</h3>
+                                    <p>Menghubungkan ke Google Sheets</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="paginationExit"></div>
+            </div>
+
+            <div class="detail-card mutation-card">
+                <div class="detail-header">
+                    <div class="detail-title mutation-title">
+                        <i class="fas fa-random"></i> Detail Mutasi
+                    </div>
+                    <span class="detail-badge badge-mutation" id="mutationCountBadge">0 orang</span>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SN</th>
+                                <th>Nama</th>
+                                <th>Departemen</th>
+                                <th>Posisi</th>
+                                <th>Tujuan</th>
+                                <th>Tanggal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mutationTable">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    <i class="fas fa-inbox"></i>
+                                    <h3>Memuat data...</h3>
+                                    <p>Menghubungkan ke Google Sheets</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="paginationMutation"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Karyawan Aktif -->
+    <div class="modal" id="activeModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeActiveModal()">&times;</button>
+            <div class="modal-title">
+                <i class="fas fa-users"></i> Data Karyawan Aktif
+            </div>
+
+            <div class="filter-section">
+                <input type="text" id="searchActive" placeholder="Cari SN atau Nama..." onkeyup="filterActiveTable()">
+                <select id="deptFilter" onchange="filterActiveTable()">
+                    <option value="">Semua Departemen</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>SN</th>
+                            <th>Nama</th>
+                            <th>Departemen</th>
+                            <th>Posisi</th>
+                            <th>PIT</th>
+                            <th>Bonus</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activeTableBody">
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <h3>Memuat data...</h3>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination" id="paginationActive"></div>
+
+            <!-- Panel Detail Karyawan -->
+            <div class="detail-panel" id="employeeDetailPanel">
+                <h3><i class="fas fa-id-card"></i> Detail Karyawan</h3>
+                <div class="detail-grid" id="employeeDetailContent">
+                    <!-- Isi detail akan diisi via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk Breakdown Departemen per Bulan -->
+    <div class="modal" id="deptBreakdownModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeDeptModal()">&times;</button>
+            <div class="modal-title" id="deptModalTitle"></div>
+            <div id="deptModalBody" style="max-height: 400px; overflow-y: auto;" class="custom-scroll"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // KONFIGURASI GOOGLE SHEETS API
+        // ============================================
+        
+        // GANTI URL INI DENGAN URL WEB APP ANDA!
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzOezD3oc_wDZP1o4FBjeaDhWg4CZ4k0vT4IGWvJ4W318NZhIR_ldBGWp-gGu8HgXSN/exec';
+        
+        // ============================================
+        // GLOBAL VARIABLES
+        // ============================================
+        let excelData = { active: [], exit: [], mutation: [] };
+        let monthlyData = { exit: {}, mutation: {}, active: {} };
+        let availableYears = [];
+        let selectedYear = null;
+        let currentMonth = null;
+        let charts = {
+            main: null,
+            pie: null,
+            yearlyTrend: null,
+            exitCategory: null,
+            mutationCategory: null,
+            exitAnnualPie: null,
+            mutationAnnualPie: null
+        };
+        let currentPage = { exit: 1, mutation: 1, active: 1 };
+        const itemsPerPage = 10;
+        
+        // Daftar keyword untuk mutasi keluar site
+        let siteExitKeywords = ["CK HO", "CK BIB", "CK EBL", "CK NCN", "CK MIFA", "CK KIM", "CK MHU", "CK BRE", "CK PJU"];
+
+        const monthNames = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+        const monthNamesShort = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        // ============================================
+        // THEME TOGGLE
+        // ============================================
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            const icon = document.querySelector('#themeToggle i');
+            icon.className = newTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.body.setAttribute('data-theme', savedTheme);
+            const icon = document.querySelector('#themeToggle i');
+            if (icon) {
+                icon.className = savedTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+            }
+        }
+
+        // ============================================
+        // DATA FETCHING DARI GOOGLE SHEETS
+        // ============================================
+        
+        // Fungsi utama untuk mengambil data dari Google Sheets
+        async function fetchDataFromGoogleSheets() {
+            showLoading(true);
+            updateConnectionStatus('loading');
+            
+            try {
+                // Tambahkan timestamp untuk menghindari cache
+                const timestamp = new Date().getTime();
+                const url = `${GOOGLE_SCRIPT_URL}?t=${timestamp}`;
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    mode: 'cors', // Penting untuk cross-origin
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                if (result.status === 'error') {
+                    throw new Error(result.message);
+                }
+                
+                // Simpan data ke variabel global
+                excelData = result.data;
+                
+                // Proses data bulanan
+                processMonthlyData();
+                
+                // Ekstrak tahun yang tersedia
+                extractYears();
+                
+                // Update UI
+                if (availableYears.length > 0) {
+                    selectedYear = Math.max(...availableYears);
+                    populateYearSelect();
+                    generateMonthTabs();
+                    generateMonthlyBreakdown();
+                    updateDashboard();
+                }
+                
+                // Update timestamp
+                document.getElementById('lastUpdate').textContent = 
+                    'Terakhir update: ' + new Date().toLocaleString('id-ID');
+                
+                updateConnectionStatus('online');
+                showToast('Data berhasil dimuat dari Google Sheets!', 'success');
+                
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                updateConnectionStatus('offline');
+                showToast('Gagal memuat data: ' + error.message, 'error');
+                
+                // Tampilkan pesan error di tabel
+                showErrorInTables();
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Fungsi refresh data (dipanggil saat tombol refresh diklik)
+        async function refreshData() {
+            const btn = document.getElementById('refreshBtn');
+            btn.classList.add('spinning');
+            btn.disabled = true;
+            
+            await fetchDataFromGoogleSheets();
+            
+            btn.classList.remove('spinning');
+            btn.disabled = false;
+        }
+
+        // Update status koneksi
+        function updateConnectionStatus(status) {
+            const statusEl = document.getElementById('connectionStatus');
+            const icon = statusEl.querySelector('i');
+            const text = statusEl.querySelector('span');
+            
+            if (status === 'online') {
+                statusEl.className = 'connection-status online';
+                icon.className = 'fas fa-circle';
+                text.textContent = 'Terhubung ke Google Sheets';
+            } else if (status === 'offline') {
+                statusEl.className = 'connection-status offline';
+                icon.className = 'fas fa-exclamation-circle';
+                text.textContent = 'Gagal terhubung';
+            } else {
+                statusEl.className = 'connection-status';
+                icon.className = 'fas fa-spinner fa-spin';
+                text.textContent = 'Memuat...';
+            }
+        }
+
+        // Tampilkan error di tabel
+        function showErrorInTables() {
+            const errorHtml = `
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        <i class="fas fa-exclamation-triangle" style="color: var(--danger);"></i>
+                        <h3>Gagal memuat data</h3>
+                        <p>Periksa koneksi internet dan URL Google Script</p>
+                    </td>
+                </tr>
+            `;
+            document.getElementById('exitTable').innerHTML = errorHtml;
+            document.getElementById('mutationTable').innerHTML = errorHtml;
+        }
+
+        // ============================================
+        // INIT
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            
+            // Cek apakah URL sudah diisi
+            if (GOOGLE_SCRIPT_URL.includes('XXXXXX')) {
+                showToast('PERINGATAN: Ganti GOOGLE_SCRIPT_URL dengan URL Web App Anda!', 'warning');
+                document.getElementById('exitTable').innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            <i class="fas fa-cog" style="color: var(--warning);"></i>
+                            <h3>Konfigurasi Diperlukan</h3>
+                            <p>Edit file HTML dan ganti GOOGLE_SCRIPT_URL dengan URL Web App Anda</p>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                // Ambil data saat halaman dimuat
+                fetchDataFromGoogleSheets();
+            }
+        });
+
+        // ============================================
+        // PROCESS DATA
+        // ============================================
+        function processMonthlyData() {
+            monthlyData = { exit: {}, mutation: {}, active: excelData.active };
+
+            excelData.exit.forEach(emp => {
+                if (emp.tanggal) {
+                    const month = emp.tanggal.slice(0, 7);
+                    if (!monthlyData.exit[month]) monthlyData.exit[month] = [];
+                    monthlyData.exit[month].push(emp);
+                }
+            });
+
+            excelData.mutation.forEach(emp => {
+                if (emp.tanggal) {
+                    const month = emp.tanggal.slice(0, 7);
+                    if (!monthlyData.mutation[month]) monthlyData.mutation[month] = [];
+                    monthlyData.mutation[month].push(emp);
+                }
+            });
+        }
+
+        function extractYears() {
+            const years = new Set();
+            excelData.exit.forEach(emp => {
+                if (emp.tanggal) {
+                    const year = emp.tanggal.slice(0, 4);
+                    if (year.match(/^\d{4}$/)) years.add(year);
+                }
+            });
+            excelData.mutation.forEach(emp => {
+                if (emp.tanggal) {
+                    const year = emp.tanggal.slice(0, 4);
+                    if (year.match(/^\d{4}$/)) years.add(year);
+                }
+            });
+            availableYears = Array.from(years).sort();
+        }
+
+        function populateYearSelect() {
+            const select = document.getElementById('yearSelect');
+            select.innerHTML = '';
+            availableYears.forEach(year => {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                select.appendChild(option);
+            });
+            if (selectedYear) {
+                select.value = selectedYear;
+            }
+        }
+
+        // ============================================
+        // UPDATE DASHBOARD
+        // ============================================
+        function updateDashboard() {
+            updateHeaderStats();
+            updateMonthlyBreakdown();
+            updateMonthlyView();
+            updateCharts();
+            updateYearlySummary();
+            updateYearlyTrendChart();
+            updateExitCategoryChart();
+            updateMutationCategoryChart();
+            updateExitAnnualPie();
+            updateMutationAnnualPie();
+            updateDeptLists();
+            populateDeptFilter();
+            updateRateCards();
+            
+            document.getElementById('breakdownYearLabel').textContent = selectedYear || '';
+            document.getElementById('yearlyYearLabel').textContent = selectedYear || '';
+        }
+
+        function updateHeaderStats() {
+            animateValue('headerTotalExit', 0, excelData.exit.length, 1000);
+            animateValue('headerTotalMutation', 0, excelData.mutation.length, 1000);
+            animateValue('headerTotalActive', 0, excelData.active.length, 1000);
+        }
+
+        function updateMonthlyBreakdown() {
+            if (!selectedYear) return;
+            const months = Array.from({length: 12}, (_, i) => `${selectedYear}-${String(i+1).padStart(2,'0')}`);
+
+            months.forEach(month => {
+                const exitCount = (monthlyData.exit[month] || []).length;
+                const mutCount = (monthlyData.mutation[month] || []).length;
+                const total = exitCount + mutCount;
+
+                const breakdownEl = document.getElementById(`breakdown-${month}`);
+                if (breakdownEl) breakdownEl.textContent = total;
+
+                const detailEl = document.getElementById(`detail-${month}`);
+                if (detailEl) {
+                    detailEl.innerHTML = `<span class="clickable-exit" onclick="showDeptBreakdown('${month}', 'exit')">${exitCount} keluar</span> | <span class="clickable-mutation" onclick="showDeptBreakdown('${month}', 'mutation')">${mutCount} mutasi</span>`;
+                }
+            });
+        }
+
+        function updateMonthlyView() {
+            if (!selectedYear || !currentMonth) return;
+            const exitData = monthlyData.exit[currentMonth] || [];
+            const mutationData = monthlyData.mutation[currentMonth] || [];
+            const activeData = monthlyData.active || [];
+
+            animateValue('monthlyExit', 0, exitData.length, 800);
+            animateValue('monthlyMutation', 0, mutationData.length, 800);
+            animateValue('monthlyActive', 0, activeData.length, 800);
+
+            // Exit categories
+            const resign = exitData.filter(e => (e.kategori || '').toUpperCase().includes('RESIGN')).length;
+            const phk = exitData.filter(e => (e.kategori || '').toUpperCase().includes('PHK')).length;
+            const pensiun = exitData.filter(e => (e.kategori || '').toUpperCase().includes('PENSIUN')).length;
+            const eoc = exitData.filter(e => {
+                const cat = (e.kategori || '').toUpperCase();
+                return cat.includes('END') || cat.includes('CONTRACT') || cat.includes('EOC');
+            }).length;
+
+            animateValue('exitResign', 0, resign, 600);
+            animateValue('exitPHK', 0, phk, 600);
+            animateValue('exitPensiun', 0, pensiun, 600);
+            animateValue('exitEOC', 0, eoc, 600);
+
+            // Mutation categories
+            const keluar = mutationData.filter(e => {
+                const tujuan = (e.tujuan || '').toUpperCase();
+                return siteExitKeywords.some(keyword => tujuan.includes(keyword));
+            }).length;
+
+            const promosi = mutationData.filter(e => (e.kategori || '').toUpperCase().includes('PROMOSI')).length;
+            const internal = mutationData.length - keluar - promosi;
+
+            animateValue('mutasiKeluar', 0, keluar, 600);
+            animateValue('mutasiMasuk', 0, 0, 600);
+            animateValue('mutasiInternal', 0, internal, 600);
+            animateValue('mutasiPromosi', 0, promosi, 600);
+
+            // Active by dept
+            const mining = activeData.filter(e => (e.divisi || '').toUpperCase().includes('MINING')).length;
+            const asset = activeData.filter(e => (e.divisi || '').toUpperCase().includes('ASSET')).length;
+            const hc = activeData.filter(e => (e.divisi || '').toUpperCase().includes('HC')).length;
+            const other = activeData.length - mining - asset - hc;
+
+            animateValue('activeMining', 0, mining, 600);
+            animateValue('activeAsset', 0, asset, 600);
+            animateValue('activeHC', 0, hc, 600);
+            animateValue('activeOther', 0, other > 0 ? other : 0, 600);
+
+            const prevMonth = getPreviousMonth(currentMonth);
+            const prevExit = (monthlyData.exit[prevMonth] || []).length;
+            const prevMutation = (monthlyData.mutation[prevMonth] || []).length;
+
+            const exitTrend = prevExit > 0 ? ((exitData.length - prevExit) / prevExit * 100).toFixed(1) : 0;
+            const mutationTrend = prevMutation > 0 ? ((mutationData.length - prevMutation) / prevMutation * 100).toFixed(1) : 0;
+
+            updateTrendIndicator('exitTrend', exitTrend);
+            updateTrendIndicator('mutationTrend', mutationTrend);
+
+            document.getElementById('exitCountBadge').textContent = `${exitData.length} orang`;
+            document.getElementById('mutationCountBadge').textContent = `${mutationData.length} orang`;
+
+            currentPage.exit = 1;
+            currentPage.mutation = 1;
+            renderExitTable(exitData);
+            renderMutationTable(mutationData);
+        }
+
+        function updateTrendIndicator(elementId, value) {
+            const element = document.getElementById(elementId);
+            const numValue = parseFloat(value);
+            let icon = 'minus';
+            let className = 'trend-neutral';
+            
+            if (numValue > 0) {
+                icon = 'arrow-up';
+                className = 'trend-up';
+            } else if (numValue < 0) {
+                icon = 'arrow-down';
+                className = 'trend-down';
+            }
+            
+            element.className = `summary-trend ${className}`;
+            element.innerHTML = `<i class="fas fa-${icon}"></i> ${numValue > 0 ? '+' : ''}${value}%`;
+        }
+
+        function getPreviousMonth(monthStr) {
+            const [year, month] = monthStr.split('-').map(Number);
+            if (month === 1) return `${year - 1}-12`;
+            return `${year}-${String(month - 1).padStart(2, '0')}`;
+        }
+
+        // ============================================
+        // CHARTS
+        // ============================================
+        function updateCharts() {
+            updateMainChart();
+            updatePieChart();
+        }
+
+        function updateMainChart() {
+            if (!selectedYear) return;
+            const months = Array.from({length: 12}, (_, i) => `${selectedYear}-${String(i+1).padStart(2,'0')}`);
+            
+            const exitCounts = months.map(m => (monthlyData.exit[m] || []).length);
+            const mutationCounts = months.map(m => (monthlyData.mutation[m] || []).length);
+
+            const ctx = document.getElementById('mainChart').getContext('2d');
+            
+            if (charts.main) charts.main.destroy();
+
+            charts.main = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: monthNamesShort,
+                    datasets: [
+                        {
+                            label: 'Karyawan Keluar',
+                            data: exitCounts,
+                            backgroundColor: 'rgba(239, 68, 68, 0.8)',
+                            borderColor: '#ef4444',
+                            borderWidth: 2,
+                            borderRadius: 8,
+                            order: 1
+                        },
+                        {
+                            label: 'Mutasi',
+                            data: mutationCounts,
+                            backgroundColor: 'rgba(0, 168, 107, 0.8)',
+                            borderColor: '#00A86B',
+                            borderWidth: 2,
+                            borderRadius: 8,
+                            order: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#94a3b8' } },
+                        tooltip: { backgroundColor: '#0f172a' }
+                    },
+                    scales: {
+                        y: { ticks: { color: '#64748b' }, grid: { color: 'rgba(51,65,85,0.5)' } },
+                        x: { ticks: { color: '#64748b' }, grid: { display: false } }
+                    },
+                    onClick: (e, elements) => {
+                        if (elements.length > 0) {
+                            const index = elements[0].index;
+                            const month = `${selectedYear}-${String(index+1).padStart(2,'0')}`;
+                            const monthBtn = document.querySelector(`[data-month="${month}"]`);
+                            if (monthBtn) monthBtn.click();
+                        }
+                    }
+                }
+            });
+        }
+
+        function updatePieChart() {
+            const totalExit = excelData.exit.length;
+            const totalMutation = excelData.mutation.length;
+            const totalActive = excelData.active.length;
+            const total = totalExit + totalMutation + totalActive || 1;
+
+            const ctx = document.getElementById('pieChart').getContext('2d');
+            
+            if (charts.pie) charts.pie.destroy();
+
+            charts.pie = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Karyawan Keluar', 'Mutasi', 'Karyawan Aktif'],
+                    datasets: [{
+                        data: [totalExit, totalMutation, totalActive],
+                        backgroundColor: ['rgba(0,168,107,0.85)', 'rgba(18,184,134,0.85)', 'rgba(0,119,182,0.6)'],
+                        borderColor: ['#00A86B', '#12B886', '#0077B6'],
+                        borderWidth: 2,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '65%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#94a3b8' } },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            callbacks: {
+                                label: (context) => {
+                                    const value = context.parsed || 0;
+                                    const percentage = ((value / total) * 100).toFixed(1);
+                                    return `${context.label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateYearlyTrendChart() {
+            if (!selectedYear) return;
+            const months = Array.from({length: 12}, (_, i) => `${selectedYear}-${String(i+1).padStart(2,'0')}`);
+            
+            const exitCounts = months.map(m => (monthlyData.exit[m] || []).length);
+            const mutationCounts = months.map(m => (monthlyData.mutation[m] || []).length);
+
+            const ctx = document.getElementById('yearlyTrendChart').getContext('2d');
+            
+            if (charts.yearlyTrend) charts.yearlyTrend.destroy();
+
+            charts.yearlyTrend = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: monthNamesShort,
+                    datasets: [
+                        {
+                            label: 'Jumlah Keluar',
+                            data: exitCounts,
+                            borderColor: '#ef4444',
+                            backgroundColor: 'rgba(239,68,68,0.1)',
+                            borderWidth: 3,
+                            pointBackgroundColor: '#ef4444',
+                            pointBorderColor: '#fff',
+                            pointRadius: 4,
+                            pointHoverRadius: 6,
+                            fill: false,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'Jumlah Mutasi',
+                            data: mutationCounts,
+                            borderColor: '#00A86B',
+                            backgroundColor: 'rgba(0,168,107,0.1)',
+                            borderWidth: 3,
+                            pointBackgroundColor: '#00A86B',
+                            pointBorderColor: '#fff',
+                            pointRadius: 4,
+                            pointHoverRadius: 6,
+                            fill: false,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#94a3b8' } },
+                        tooltip: { backgroundColor: '#0f172a' }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: '#64748b', stepSize: 1 },
+                            grid: { color: 'rgba(51,65,85,0.5)' }
+                        },
+                        x: { ticks: { color: '#64748b' }, grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function updateExitCategoryChart() {
+            if (!selectedYear) return;
+            const months = Array.from({length: 12}, (_, i) => `${selectedYear}-${String(i+1).padStart(2,'0')}`);
+            
+            const categories = ['Resign', 'PHK', 'Pensiun', 'EOC', 'Lainnya'];
+            const datasetData = categories.map(cat => {
+                return months.map(month => {
+                    const data = monthlyData.exit[month] || [];
+                    return data.filter(emp => {
+                        const k = (emp.kategori || '').toUpperCase();
+                        if (cat === 'Resign') return k.includes('RESIGN');
+                        if (cat === 'PHK') return k.includes('PHK');
+                        if (cat === 'Pensiun') return k.includes('PENSIUN');
+                        if (cat === 'EOC') return k.includes('END') || k.includes('CONTRACT') || k.includes('EOC');
+                        return !k.includes('RESIGN') && !k.includes('PHK') && !k.includes('PENSIUN') && !k.includes('END') && !k.includes('CONTRACT') && !k.includes('EOC');
+                    }).length;
+                });
+            });
+
+            const ctx = document.getElementById('exitCategoryChart').getContext('2d');
+            if (charts.exitCategory) charts.exitCategory.destroy();
+
+            charts.exitCategory = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: monthNamesShort,
+                    datasets: categories.map((cat, idx) => ({
+                        label: cat,
+                        data: datasetData[idx],
+                        backgroundColor: idx === 0 ? '#ef4444' : idx === 1 ? '#dc2626' : idx === 2 ? '#12B886' : idx === 3 ? '#90E0EF' : '#64748B',
+                        stack: 'stacked'
+                    }))
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#94a3b8' } }
+                    },
+                    scales: {
+                        y: { stacked: true, ticks: { color: '#64748b' }, grid: { color: 'rgba(51,65,85,0.5)' } },
+                        x: { stacked: true, ticks: { color: '#64748b' } }
+                    }
+                }
+            });
+        }
+
+        function updateMutationCategoryChart() {
+            if (!selectedYear) return;
+            const months = Array.from({length: 12}, (_, i) => `${selectedYear}-${String(i+1).padStart(2,'0')}`);
+            
+            const types = ['Keluar Site', 'Internal', 'Promosi'];
+            const datasetData = types.map(type => {
+                return months.map(month => {
+                    const data = monthlyData.mutation[month] || [];
+                    return data.filter(emp => {
+                        const tujuan = (emp.tujuan || '').toUpperCase();
+                        const kategori = (emp.kategori || '').toUpperCase();
+                        if (type === 'Keluar Site') return siteExitKeywords.some(keyword => tujuan.includes(keyword));
+                        if (type === 'Promosi') return kategori.includes('PROMOSI');
+                        if (type === 'Internal') return !siteExitKeywords.some(keyword => tujuan.includes(keyword)) && !kategori.includes('PROMOSI');
+                        return false;
+                    }).length;
+                });
+            });
+
+            const ctx = document.getElementById('mutationCategoryChart').getContext('2d');
+            if (charts.mutationCategory) charts.mutationCategory.destroy();
+
+            charts.mutationCategory = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: monthNamesShort,
+                    datasets: types.map((type, idx) => ({
+                        label: type,
+                        data: datasetData[idx],
+                        backgroundColor: idx === 0 ? '#00A86B' : idx === 1 ? '#12B886' : '#0077B6',
+                        stack: 'stacked'
+                    }))
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#94a3b8' } }
+                    },
+                    scales: {
+                        y: { stacked: true, ticks: { color: '#64748b' }, grid: { color: 'rgba(51,65,85,0.5)' } },
+                        x: { stacked: true, ticks: { color: '#64748b' } }
+                    }
+                }
+            });
+        }
+
+        function updateExitAnnualPie() {
+            if (!selectedYear) return;
+            const stats = calculateYearlyStatsForYear(selectedYear);
+            const byCategory = stats.exit.byCategory;
+            const data = [
+                byCategory.resign || 0,
+                byCategory.phk || 0,
+                byCategory.pensiun || 0,
+                byCategory.eoc || 0,
+                byCategory.other || 0
+            ];
+            const labels = ['Resign', 'PHK', 'Pensiun', 'EOC', 'Lainnya'];
+
+            const ctx = document.getElementById('exitAnnualPieChart').getContext('2d');
+            if (charts.exitAnnualPie) charts.exitAnnualPie.destroy();
+
+            charts.exitAnnualPie = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: ['#ef4444', '#dc2626', '#12B886', '#90E0EF', '#64748B'],
+                        borderColor: 'transparent'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#94a3b8' } }
+                    }
+                }
+            });
+        }
+
+        function updateMutationAnnualPie() {
+            if (!selectedYear) return;
+            const mutations = excelData.mutation.filter(emp => emp.tanggal && emp.tanggal.startsWith(selectedYear));
+            const bonusGroups = {};
+            mutations.forEach(emp => {
+                const bonus = emp.bonus || 'Unknown';
+                bonusGroups[bonus] = (bonusGroups[bonus] || 0) + 1;
+            });
+            const sorted = Object.entries(bonusGroups).sort((a,b) => b[1] - a[1]);
+            const labels = sorted.slice(0,5).map(([k]) => k);
+            const data = sorted.slice(0,5).map(([,v]) => v);
+            if (sorted.length > 5) {
+                const other = sorted.slice(5).reduce((acc, [,v]) => acc + v, 0);
+                labels.push('Lainnya');
+                data.push(other);
+            }
+
+            const ctx = document.getElementById('mutationAnnualPieChart').getContext('2d');
+            if (charts.mutationAnnualPie) charts.mutationAnnualPie.destroy();
+
+            charts.mutationAnnualPie = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: ['#00A86B', '#12B886', '#0077B6', '#90E0EF', '#64748B'],
+                        borderColor: 'transparent'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#94a3b8' } }
+                    }
+                }
+            });
+        }
+
+        // ============================================
+        // YEARLY STATS
+        // ============================================
+        function calculateYearlyStatsForYear(year) {
+            const yearStr = year.toString();
+            const stats = {
+                exit: {
+                    total: 0,
+                    byCategory: { resign: 0, phk: 0, pensiun: 0, eoc: 0, other: 0 },
+                    byDept: {}
+                },
+                mutation: {
+                    total: 0,
+                    byType: { out: 0, internal: 0, promosi: 0 },
+                    byDept: {}
+                }
+            };
+
+            excelData.exit.forEach(emp => {
+                if (emp.tanggal && emp.tanggal.startsWith(yearStr)) {
+                    stats.exit.total++;
+                    const cat = (emp.kategori || '').toUpperCase();
+                    if (cat.includes('RESIGN')) stats.exit.byCategory.resign++;
+                    else if (cat.includes('PHK')) stats.exit.byCategory.phk++;
+                    else if (cat.includes('PENSIUN')) stats.exit.byCategory.pensiun++;
+                    else if (cat.includes('END') || cat.includes('CONTRACT')) stats.exit.byCategory.eoc++;
+                    else stats.exit.byCategory.other++;
+
+                    const dept = emp.divisi || 'Unknown';
+                    stats.exit.byDept[dept] = (stats.exit.byDept[dept] || 0) + 1;
+                }
+            });
+
+            excelData.mutation.forEach(emp => {
+                if (emp.tanggal && emp.tanggal.startsWith(yearStr)) {
+                    stats.mutation.total++;
+                    const tujuan = (emp.tujuan || '').toUpperCase();
+                    const kategori = (emp.kategori || '').toUpperCase();
+                    
+                    if (siteExitKeywords.some(keyword => tujuan.includes(keyword))) {
+                        stats.mutation.byType.out++;
+                    } else if (kategori.includes('PROMOSI')) {
+                        stats.mutation.byType.promosi++;
+                    } else {
+                        stats.mutation.byType.internal++;
+                    }
+
+                    const dept = emp.divisi || 'Unknown';
+                    stats.mutation.byDept[dept] = (stats.mutation.byDept[dept] || 0) + 1;
+                }
+            });
+
+            return stats;
+        }
+
+        function updateYearlySummary() {
+            if (!selectedYear) return;
+            const stats = calculateYearlyStatsForYear(selectedYear);
+            const totalExit = stats.exit.total;
+            const totalMutation = stats.mutation.total;
+            const totalActive = excelData.active.length;
+
+            animateValue('totalExitYear', 0, totalExit, 1000);
+            animateValue('totalMutationYear', 0, totalMutation, 1000);
+
+            const monthsInYear = Array.from({length: 12}, (_, i) => `${selectedYear}-${String(i+1).padStart(2,'0')}`);
+            const exitCounts = monthsInYear.map(m => (monthlyData.exit[m] || []).length);
+            const monthsWithData = exitCounts.filter(c => c > 0).length || 1;
+            const avgMonthly = Math.round(totalExit / monthsWithData);
+            document.getElementById('avgExitMonthly').textContent = avgMonthly;
+            document.getElementById('avgMonthlyExit').textContent = avgMonthly;
+
+            let peakMonth = '-';
+            let peakCount = 0;
+            monthsInYear.forEach((month, idx) => {
+                const count = (monthlyData.exit[month] || []).length;
+                if (count > peakCount) {
+                    peakCount = count;
+                    peakMonth = monthNames[idx];
+                }
+            });
+            document.getElementById('peakExitMonth').textContent = peakMonth;
+
+            document.getElementById('exitChange').textContent = totalExit > 0 ? '+12.5%' : '0%';
+
+            document.getElementById('mutasiInTotal').textContent = 0;
+            document.getElementById('mutasiOutTotal').textContent = stats.mutation.byType.out;
+            document.getElementById('netMovement').textContent = 0 - stats.mutation.byType.out;
+            document.getElementById('mutationChange').textContent = totalMutation > 50 ? '+5.2%' : '0%';
+
+            const turnoverRate = totalActive > 0 ? ((totalExit / totalActive) * 100).toFixed(2) : 0;
+            document.getElementById('turnoverRate').textContent = turnoverRate + '%';
+            
+            const projected = Math.round(avgMonthly * 12);
+            document.getElementById('projectedExit').textContent = projected;
+            
+            const retention = Math.max(0, 100 - parseFloat(turnoverRate)).toFixed(1);
+            document.getElementById('retentionRate').textContent = retention + '%';
+            
+            document.getElementById('yoyChange').textContent = '-3.2%';
+            
+            const turnoverTrend = document.getElementById('turnoverTrend');
+            if (parseFloat(turnoverRate) > 10) {
+                turnoverTrend.className = 'summary-trend trend-up';
+                turnoverTrend.innerHTML = '<i class="fas fa-arrow-up"></i> High';
+            } else if (parseFloat(turnoverRate) > 5) {
+                turnoverTrend.className = 'summary-trend trend-neutral';
+                turnoverTrend.innerHTML = '<i class="fas fa-minus"></i> Moderate';
+            } else {
+                turnoverTrend.className = 'summary-trend trend-down';
+                turnoverTrend.innerHTML = '<i class="fas fa-arrow-down"></i> Low';
+            }
+        }
+
+        function updateDeptLists() {
+            if (!selectedYear) return;
+            const stats = calculateYearlyStatsForYear(selectedYear);
+            const exitDept = stats.exit.byDept;
+            const mutationDept = stats.mutation.byDept;
+
+            const exitList = document.getElementById('exitDeptList');
+            const mutationList = document.getElementById('mutationDeptList');
+
+            if (Object.keys(exitDept).length === 0) {
+                exitList.innerHTML = '<li class="empty-state" style="padding: 20px;">Belum ada data</li>';
+            } else {
+                const sortedExit = Object.entries(exitDept).sort((a,b) => b[1] - a[1]).slice(0,5);
+                exitList.innerHTML = sortedExit.map(([dept, count]) => 
+                    `<li><span>${dept}</span><span>${count}</span></li>`
+                ).join('');
+            }
+
+            if (Object.keys(mutationDept).length === 0) {
+                mutationList.innerHTML = '<li class="empty-state" style="padding: 20px;">Belum ada data</li>';
+            } else {
+                const sortedMut = Object.entries(mutationDept).sort((a,b) => b[1] - a[1]).slice(0,5);
+                mutationList.innerHTML = sortedMut.map(([dept, count]) => 
+                    `<li><span>${dept}</span><span>${count}</span></li>`
+                ).join('');
+            }
+        }
+
+        function updateRateCards() {
+            if (!selectedYear || !currentMonth) return;
+            const totalActive = excelData.active.length || 1;
+            const monthlyExit = (monthlyData.exit[currentMonth] || []).length;
+            const monthlyMutation = (monthlyData.mutation[currentMonth] || []).length;
+            
+            const stats = calculateYearlyStatsForYear(selectedYear);
+            const totalMutationYear = stats.mutation.total;
+
+            const monthlyTurnover = (monthlyExit / totalActive * 100).toFixed(2);
+            const monthlyMutationRate = (monthlyMutation / totalActive * 100).toFixed(2);
+            const yearlyMutationRate = (totalMutationYear / totalActive * 100).toFixed(2);
+
+            document.getElementById('monthlyTurnoverRate').innerHTML = monthlyTurnover + '<span class="rate-unit">%</span>';
+            document.getElementById('monthlyMutationRate').innerHTML = monthlyMutationRate + '<span class="rate-unit">%</span>';
+            document.getElementById('yearlyMutationRate').innerHTML = yearlyMutationRate + '<span class="rate-unit">%</span>';
+        }
+
+        // ============================================
+        // TABLES
+        // ============================================
+        function renderExitTable(data) {
+            const tbody = document.getElementById('exitTable');
+            const start = (currentPage.exit - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginated = data.slice(start, end);
+
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="empty-state"><i class="fas fa-check-circle" style="color: #10b981;"></i><h3>Tidak ada karyawan keluar</h3><p>Tidak ada data untuk bulan ini</p></td></tr>`;
+                document.getElementById('paginationExit').innerHTML = '';
+                return;
+            }
+
+            tbody.innerHTML = paginated.map(emp => `
+                <tr>
+                    <td class="cell-sn">${emp.sn}</td>
+                    <td class="cell-name">${emp.nama}</td>
+                    <td><span class="cell-dept ${getDeptClass(emp.divisi)}">${truncateText(emp.divisi, 20)}</span></td>
+                    <td>${truncateText(emp.posisi, 25)}</td>
+                    <td><span class="cell-category ${getCategoryClass(emp.kategori)}">${emp.kategori || '-'}</span></td>
+                    <td class="cell-date">${formatDate(emp.tanggal)}</td>
+                </tr>
+            `).join('');
+
+            renderPagination('exit', data.length, currentPage.exit);
+        }
+
+        function renderMutationTable(data) {
+            const tbody = document.getElementById('mutationTable');
+            const start = (currentPage.mutation - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginated = data.slice(start, end);
+
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="empty-state"><i class="fas fa-check-circle" style="color: #10b981;"></i><h3>Tidak ada mutasi</h3><p>Tidak ada data untuk bulan ini</p></td></tr>`;
+                document.getElementById('paginationMutation').innerHTML = '';
+                return;
+            }
+
+            tbody.innerHTML = paginated.map(emp => `
+                <tr>
+                    <td class="cell-sn">${emp.sn}</td>
+                    <td class="cell-name">${emp.nama}</td>
+                    <td><span class="cell-dept ${getDeptClass(emp.divisi)}">${truncateText(emp.divisi, 20)}</span></td>
+                    <td>${truncateText(emp.posisi, 25)}</td>
+                    <td><span class="cell-category category-mutation">${truncateText(emp.tujuan, 25) || '-'}</span></td>
+                    <td class="cell-date">${formatDate(emp.tanggal)}</td>
+                </tr>
+            `).join('');
+
+            renderPagination('mutation', data.length, currentPage.mutation);
+        }
+
+        function renderPagination(type, total, current) {
+            const totalPages = Math.ceil(total / itemsPerPage);
+            const container = document.getElementById('pagination' + type.charAt(0).toUpperCase() + type.slice(1));
+            
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+
+            let html = `<button class="page-btn" onclick="changePage('${type}', ${current - 1})" ${current === 1 ? 'disabled' : ''}><i class="fas fa-chevron-left"></i></button>`;
+
+            const maxVisible = 5;
+            let startPage = Math.max(1, current - Math.floor(maxVisible / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+            
+            if (endPage - startPage < maxVisible - 1) {
+                startPage = Math.max(1, endPage - maxVisible + 1);
+            }
+
+            if (startPage > 1) {
+                html += `<button class="page-btn" onclick="changePage('${type}', 1)">1</button>`;
+                if (startPage > 2) html += `<span style="color: #64748b;">...</span>`;
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                html += `<button class="page-btn ${i === current ? 'active' : ''}" onclick="changePage('${type}', ${i})">${i}</button>`;
+            }
+
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) html += `<span style="color: #64748b;">...</span>`;
+                html += `<button class="page-btn" onclick="changePage('${type}', ${totalPages})">${totalPages}</button>`;
+            }
+
+            html += `<button class="page-btn" onclick="changePage('${type}', ${current + 1})" ${current === totalPages ? 'disabled' : ''}><i class="fas fa-chevron-right"></i></button>`;
+
+            container.innerHTML = html;
+        }
+
+        function changePage(type, page) {
+            currentPage[type] = page;
+            const data = type === 'exit' 
+                ? (monthlyData.exit[currentMonth] || [])
+                : (monthlyData.mutation[currentMonth] || []);
+            
+            if (type === 'exit') renderExitTable(data);
+            else renderMutationTable(data);
+        }
+
+        // ============================================
+        // MODAL AKTIF
+        // ============================================
+        function openActiveModal() {
+            document.getElementById('activeModal').classList.add('active');
+            renderActiveTable();
+        }
+
+        function closeActiveModal() {
+            document.getElementById('activeModal').classList.remove('active');
+            document.getElementById('employeeDetailPanel').classList.remove('active');
+        }
+
+        function populateDeptFilter() {
+            const deptSet = new Set();
+            excelData.active.forEach(emp => {
+                if (emp.divisi) deptSet.add(emp.divisi.trim());
+            });
+            const deptFilter = document.getElementById('deptFilter');
+            let options = '<option value="">Semua Departemen</option>';
+            Array.from(deptSet).sort().forEach(dept => {
+                options += `<option value="${dept}">${dept}</option>`;
+            });
+            deptFilter.innerHTML = options;
+        }
+
+        function filterActiveTable() {
+            activeCurrentPage = 1;
+            renderActiveTable(1);
+        }
+
+        let activeCurrentPage = 1;
+        function renderActiveTable(page = activeCurrentPage) {
+            const search = document.getElementById('searchActive').value.toLowerCase();
+            const dept = document.getElementById('deptFilter').value;
+
+            let filtered = excelData.active.filter(emp => {
+                const matchSearch = emp.sn.toLowerCase().includes(search) || emp.nama.toLowerCase().includes(search);
+                const empDept = emp.divisi ? emp.divisi.trim() : '';
+                const matchDept = dept === '' || empDept === dept;
+                return matchSearch && matchDept;
+            });
+
+            const start = (page - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginated = filtered.slice(start, end);
+
+            const tbody = document.getElementById('activeTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="empty-state"><i class="fas fa-users-slash"></i><h3>Tidak ada data</h3></td></tr>`;
+                document.getElementById('paginationActive').innerHTML = '';
+                return;
+            }
+
+            tbody.innerHTML = paginated.map(emp => `
+                <tr onclick="showEmployeeDetail('${emp.sn}')" style="cursor: pointer;">
+                    <td class="cell-sn">${emp.sn}</td>
+                    <td class="cell-name">${emp.nama}</td>
+                    <td><span class="cell-dept ${getDeptClass(emp.divisi)}">${truncateText(emp.divisi, 20)}</span></td>
+                    <td>${truncateText(emp.posisi, 25)}</td>
+                    <td>${emp.pit || '-'}</td>
+                    <td>${emp.bonus || '-'}</td>
+                    <td><button class="btn-action" style="padding: 5px 10px;" onclick="event.stopPropagation(); showEmployeeDetail('${emp.sn}')"><i class="fas fa-eye"></i> Detail</button></td>
+                </tr>
+            `).join('');
+
+            const totalPages = Math.ceil(filtered.length / itemsPerPage);
+            let paginationHtml = '';
+            if (totalPages > 1) {
+                paginationHtml += `<button class="page-btn" onclick="changeActivePage(${page - 1})" ${page === 1 ? 'disabled' : ''}><i class="fas fa-chevron-left"></i></button>`;
+                for (let i = 1; i <= totalPages; i++) {
+                    if (i === page) paginationHtml += `<button class="page-btn active" onclick="changeActivePage(${i})">${i}</button>`;
+                    else paginationHtml += `<button class="page-btn" onclick="changeActivePage(${i})">${i}</button>`;
+                }
+                paginationHtml += `<button class="page-btn" onclick="changeActivePage(${page + 1})" ${page === totalPages ? 'disabled' : ''}><i class="fas fa-chevron-right"></i></button>`;
+            }
+            document.getElementById('paginationActive').innerHTML = paginationHtml;
+        }
+
+        function changeActivePage(page) {
+            activeCurrentPage = page;
+            renderActiveTable(page);
+        }
+
+        function showEmployeeDetail(sn) {
+            const emp = excelData.active.find(e => e.sn === sn);
+            if (!emp) return;
+
+            const panel = document.getElementById('employeeDetailPanel');
+            const content = document.getElementById('employeeDetailContent');
+            content.innerHTML = `
+                <div class="detail-item"><div class="detail-label">SN</div><div class="detail-value">${emp.sn}</div></div>
+                <div class="detail-item"><div class="detail-label">Nama</div><div class="detail-value">${emp.nama}</div></div>
+                <div class="detail-item"><div class="detail-label">Departemen</div><div class="detail-value">${emp.divisi || '-'}</div></div>
+                <div class="detail-item"><div class="detail-label">Posisi</div><div class="detail-value">${emp.posisi || '-'}</div></div>
+                <div class="detail-item"><div class="detail-label">PIT</div><div class="detail-value">${emp.pit || '-'}</div></div>
+                <div class="detail-item"><div class="detail-label">Bonus</div><div class="detail-value">${emp.bonus || '-'}</div></div>
+            `;
+            panel.classList.add('active');
+        }
+
+        // ============================================
+        // MODAL BREAKDOWN
+        // ============================================
+        function getMonthName(monthStr) {
+            const [year, month] = monthStr.split('-').map(Number);
+            return monthNames[month - 1] + ' ' + year;
+        }
+
+        function showDeptBreakdown(month, type) {
+            const data = type === 'exit' ? monthlyData.exit[month] : monthlyData.mutation[month];
+            if (!data || data.length === 0) {
+                showToast(`Tidak ada data ${type === 'exit' ? 'keluar' : 'mutasi'} untuk bulan ini`, 'warning');
+                return;
+            }
+
+            const deptCount = {};
+            data.forEach(emp => {
+                const dept = emp.divisi || 'Unknown';
+                deptCount[dept] = (deptCount[dept] || 0) + 1;
+            });
+
+            const sorted = Object.entries(deptCount).sort((a,b) => b[1] - a[1]);
+
+            let content = `<h4 style="margin-bottom:15px;">${type === 'exit' ? 'Karyawan Keluar' : 'Mutasi'} ${getMonthName(month)} per Departemen</h4>`;
+            content += '<ul style="list-style: none; padding: 0;">';
+            sorted.forEach(([dept, count]) => {
+                content += `<li style="display: flex; justify-content: space-between; padding: 8px; border-bottom: 1px solid var(--border);">
+                    <span>${dept}</span> <span style="font-weight: 600; color: var(--primary-light);">${count}</span>
+                </li>`;
+            });
+            content += '</ul>';
+
+            const modal = document.getElementById('deptBreakdownModal');
+            document.getElementById('deptModalTitle').innerHTML = `<i class="fas fa-${type === 'exit' ? 'user-minus' : 'exchange-alt'}"></i> ${type === 'exit' ? 'Karyawan Keluar' : 'Mutasi'} ${getMonthName(month)}`;
+            document.getElementById('deptModalBody').innerHTML = content;
+            modal.classList.add('active');
+        }
+
+        function closeDeptModal() {
+            document.getElementById('deptBreakdownModal').classList.remove('active');
+        }
+
+        // ============================================
+        // HELPER FUNCTIONS
+        // ============================================
+        function getDeptClass(dept) {
+            if (!dept) return 'dept-other';
+            const d = dept.toUpperCase();
+            if (d.includes('MINING')) return 'dept-mining';
+            if (d.includes('ASSET')) return 'dept-asset';
+            if (d.includes('HC') || d.includes('HUMAN')) return 'dept-hc';
+            return 'dept-other';
+        }
+
+        function getCategoryClass(cat) {
+            if (!cat) return '';
+            const c = cat.toUpperCase();
+            if (c.includes('RESIGN')) return 'category-resign';
+            if (c.includes('PHK')) return 'category-phk';
+            if (c.includes('PENSIUN')) return 'category-pensiun';
+            if (c.includes('END') || c.includes('CONTRACT') || c.includes('EOC')) return 'category-eoc';
+            return '';
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '-';
+            const date = new Date(dateStr);
+            if (isNaN(date.getTime())) return dateStr;
+            return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function truncateText(text, maxLength) {
+            if (!text) return '-';
+            return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
+        }
+
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            if (!obj) return;
+            
+            const range = end - start;
+            if (range === 0) {
+                obj.innerHTML = end.toLocaleString('id-ID');
+                return;
+            }
+            
+            const increment = end > start ? 1 : -1;
+            const stepTime = Math.abs(Math.floor(duration / range));
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                obj.innerHTML = current.toLocaleString('id-ID');
+                if (current === end) clearInterval(timer);
+            }, Math.max(stepTime, 10));
+        }
+
+        function showLoading(show) {
+            document.getElementById('loadingOverlay').classList.toggle('active', show);
+        }
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'times-circle' : 'exclamation-circle';
+            toast.innerHTML = `<i class="fas fa-${icon}"></i> <span>${message}</span>`;
+            toast.className = 'toast show ' + type;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function downloadChart(chartId) {
+            const canvas = document.getElementById(chartId);
+            const link = document.createElement('a');
+            link.download = `${chartId}_${selectedYear}_${new Date().getTime()}.png`;
+            link.href = canvas.toDataURL('image/png', 1.0);
+            link.click();
+            showToast('Chart berhasil diunduh!', 'success');
+        }
+
+        function exportMonthlyData() {
+            if (!selectedYear) return;
+            let csv = 'Bulan,Exit,Mutation,Total\n';
+            const months = Array.from({length: 12}, (_, i) => `${selectedYear}-${String(i+1).padStart(2,'0')}`);
+            
+            months.forEach((m, i) => {
+                const exit = (monthlyData.exit[m] || []).length;
+                const mut = (monthlyData.mutation[m] || []).length;
+                csv += `${monthNames[i]},${exit},${mut},${exit + mut}\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `monthly_breakdown_${selectedYear}_${new Date().getTime()}.csv`;
+            link.click();
+            showToast('Data bulanan berhasil diekspor!', 'success');
+        }
+
+        // ============================================
+        // MONTH TABS & YEAR SELECTOR
+        // ============================================
+        function generateMonthTabs() {
+            const tabsContainer = document.getElementById('monthTabs');
+            if (!selectedYear) {
+                tabsContainer.innerHTML = '';
+                return;
+            }
+            const monthValues = Array.from({length: 12}, (_, i) => `${selectedYear}-${String(i+1).padStart(2,'0')}`);
+
+            if (!currentMonth || !currentMonth.startsWith(selectedYear)) {
+                currentMonth = monthValues[0];
+            }
+
+            tabsContainer.innerHTML = monthValues.map((val, idx) => `
+                <button class="month-tab ${val === currentMonth ? 'active' : ''}" 
+                        onclick="selectMonth('${val}', this)" data-month="${val}">
+                    ${monthNamesShort[idx]}
+                </button>
+            `).join('');
+        }
+
+        function generateMonthlyBreakdown() {
+            const container = document.getElementById('monthlyBreakdown');
+            if (!selectedYear) {
+                container.innerHTML = '';
+                return;
+            }
+            const monthValues = Array.from({length: 12}, (_, i) => `${selectedYear}-${String(i+1).padStart(2,'0')}`);
+
+            container.innerHTML = monthValues.map((monthVal, idx) => {
+                return `
+                    <div class="breakdown-month ${monthVal === currentMonth ? 'active' : ''}" data-breakdown="${monthVal}">
+                        <div class="breakdown-month-name" onclick="selectMonthFromBreakdown('${monthVal}')">${monthNamesShort[idx]}</div>
+                        <div class="breakdown-month-value" onclick="selectMonthFromBreakdown('${monthVal}')" id="breakdown-${monthVal}">0</div>
+                        <div class="breakdown-month-detail" id="detail-${monthVal}">
+                            <span class="clickable-exit" onclick="showDeptBreakdown('${monthVal}', 'exit')">0 keluar</span> | 
+                            <span class="clickable-mutation" onclick="showDeptBreakdown('${monthVal}', 'mutation')">0 mutasi</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectMonthFromBreakdown(month) {
+            const tab = document.querySelector(`[data-month="${month}"]`);
+            if (tab) selectMonth(month, tab);
+        }
+
+        function selectMonth(month, element) {
+            currentMonth = month;
+            
+            document.querySelectorAll('.month-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.breakdown-month').forEach(b => b.classList.remove('active'));
+            
+            element.classList.add('active');
+            const breakdown = document.querySelector(`[data-breakdown="${month}"]`);
+            if (breakdown) breakdown.classList.add('active');
+            
+            updateMonthlyView();
+            updateRateCards();
+        }
+
+        function changeYear() {
+            const select = document.getElementById('yearSelect');
+            selectedYear = select.value;
+            currentMonth = `${selectedYear}-01`;
+            generateMonthTabs();
+            generateMonthlyBreakdown();
+            updateDashboard();
+        }
+    </script>
+</body>
+</html>
